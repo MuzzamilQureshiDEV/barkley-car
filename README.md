@@ -19,8 +19,8 @@ npm run build && npm start
    project photos in `public/work/` and change each `src` in `src/lib/site.ts` (e.g. `"/work/mantel.jpg"`).
    `next/image` serves them as AVIF/WebP automatically. Remove the `&w=` suffixes in the components if
    you switch to local files.
-3. **Logo** — `src/components/brand.tsx` has an SVG recreation of the house/roof mark. Swap in the
-   official logo file when available.
+3. **Logo** — done: official logo in `public/brand/` (emblem for the header, full badge for the
+   footer); favicons are `src/app/icon.png` and `src/app/apple-icon.png`.
 4. **Form email** — get a free access key at [web3forms.com](https://web3forms.com) for
    barkleycarpentry2025@gmail.com, then add it on GitHub as a repository **variable** named
    `WEB3FORMS_KEY` (Settings → Secrets and variables → Actions → Variables) and re-run the deploy.

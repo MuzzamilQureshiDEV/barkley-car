@@ -16,7 +16,7 @@ export function Footer() {
       <Container>
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Logo />
+            <Logo variant="full" className="-ml-2" />
             <p className="mt-5 max-w-xs font-serif text-lg leading-snug text-steel italic">{site.tagline}</p>
             <a
               href={site.facebook}
@@ -37,7 +37,7 @@ export function Footer() {
           </FooterCol>
           <FooterCol title="Contact">
             <li><a href={site.phoneHref} className="hover:text-leaf">{site.phoneIntl}</a></li>
-            <li><a href={`mailto:${site.email}`} className="break-all hover:text-leaf">{site.email}</a></li>
+            <li><a href={`mailto:${site.email}`} className="text-[14px] [overflow-wrap:anywhere] hover:text-leaf">{site.email}</a></li>
             <li>
               {site.address.street}
               <br />
