@@ -1,14 +1,19 @@
 import type { NextConfig } from "next";
 
+// Static export for GitHub Pages. The site is served from /barkley-car on
+// <user>.github.io; the deploy workflow sets NEXT_PUBLIC_BASE_PATH. Leave it
+// empty for a custom domain or local dev.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  basePath,
+  trailingSlash: true,
   images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [70, 80],
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
-    ],
+    // No image server on static hosting: the loader asks the image CDN
+    // (Unsplash) for the right width/format instead.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
   },
   turbopack: {
     rules: {

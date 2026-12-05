@@ -13,6 +13,7 @@ export function Planner() {
   const [selected, setSelected] = useState<string[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [viaEmailApp, setViaEmailApp] = useState(false);
 
   const toggle = (t: string) =>
     setSelected((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]));
@@ -28,8 +29,10 @@ export function Planner() {
       work: selected.join(", ") || "Not specified",
       company: String(fd.get("company") ?? ""),
     });
-    if (res.ok) setStatus("sent");
-    else {
+    if (res.ok) {
+      setViaEmailApp(!!res.viaEmailApp);
+      setStatus("sent");
+    } else {
       setError(res.error ?? "");
       setStatus("error");
     }
@@ -108,8 +111,14 @@ export function Planner() {
                   <span className="grid size-12 place-items-center rounded-full bg-leaf text-ink">
                     <Check className="size-6" aria-hidden />
                   </span>
-                  <p className="mt-4 font-serif text-2xl text-bone">Got it — thank you.</p>
-                  <p className="mt-2 text-steel">Aaron will call you back, usually within one business day.</p>
+                  <p className="mt-4 font-serif text-2xl text-bone">
+                    {viaEmailApp ? "Almost there." : "Got it — thank you."}
+                  </p>
+                  <p className="mt-2 text-steel">
+                    {viaEmailApp
+                      ? "Your email app has opened with your details — just hit send."
+                      : "Aaron will call you back, usually within one business day."}
+                  </p>
                 </motion.div>
               ) : (
                 <motion.form key="form" onSubmit={onSubmit} className="flex flex-col gap-4" noValidate={false}>

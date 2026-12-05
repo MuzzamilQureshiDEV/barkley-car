@@ -21,14 +21,23 @@ npm run build && npm start
    you switch to local files.
 3. **Logo** — `src/components/brand.tsx` has an SVG recreation of the house/roof mark. Swap in the
    official logo file when available.
-4. **Form email** — copy `.env.example` to `.env.local` (or set the vars on your host) with a
-   [Resend](https://resend.com) API key and a verified sender domain. Without it the forms show a
-   "call or text instead" message.
-5. **Domain** — `site.url` in `src/lib/site.ts` drives canonical URLs, Open Graph and schema.
+4. **Form email** — get a free access key at [web3forms.com](https://web3forms.com) for
+   barkleycarpentry2025@gmail.com, then add it on GitHub as a repository **variable** named
+   `WEB3FORMS_KEY` (Settings → Secrets and variables → Actions → Variables) and re-run the deploy.
+   Until then, the forms open the visitor's email app with their details filled in.
+5. **Domain** — for a custom domain, set it under Settings → Pages, and in the workflow set
+   `NEXT_PUBLIC_BASE_PATH` to empty and `NEXT_PUBLIC_SITE_URL` to the domain.
+
+## Hosting (GitHub Pages)
+
+The site is a static export (`out/`). `.github/workflows/deploy.yml` builds and publishes it on
+every push to `main`. One-time setup: **Settings → Pages → Build and deployment → Source:
+GitHub Actions**.
 
 ## Where things live
 
 - `src/lib/site.ts` — all business details, projects, services, reviews, towns.
 - `src/components/*` — one file per section.
-- `src/app/api/quote/route.ts` — form → email endpoint (validation, honeypot, Resend).
+- `src/lib/submit.ts` — form → email (validation, honeypot, Web3Forms / email-app fallback).
+- `src/lib/image-loader.ts` — image sizing for static hosting.
 - `src/app/layout.tsx` — fonts, SEO metadata and LocalBusiness JSON-LD.

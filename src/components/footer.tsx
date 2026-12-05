@@ -56,7 +56,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-4 border-t border-graphite pt-8 text-sm text-steel/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© Barkley Carpentry. Built by hand in Pilot Point, Texas.</p>
-          <Link href="/privacy" className="hover:text-leaf">Privacy Policy</Link>
+          <Link href="/privacy" prefetch={false} className="hover:text-leaf">Privacy Policy</Link>
         </div>
       </Container>
     </footer>

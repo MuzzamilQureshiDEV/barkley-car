@@ -18,6 +18,7 @@ const inputCls =
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [viaEmailApp, setViaEmailApp] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,6 +36,7 @@ export function Contact() {
       company: String(fd.get("company") ?? ""),
     });
     if (res.ok) {
+      setViaEmailApp(!!res.viaEmailApp);
       setStatus("sent");
       form.reset();
     } else {
@@ -71,9 +73,14 @@ export function Contact() {
                   <span className="grid size-16 place-items-center rounded-full bg-leaf text-ink">
                     <Check className="size-8" aria-hidden />
                   </span>
-                  <p className="mt-6 font-serif text-3xl text-bone">Request received.</p>
+                  <p className="mt-6 font-serif text-3xl text-bone">
+                    {viaEmailApp ? "Almost there." : "Request received."}
+                  </p>
                   <p className="mt-3 max-w-sm text-steel">
-                    Aaron will be in touch shortly. Need an answer today? Call or text {site.phoneDisplay}.
+                    {viaEmailApp
+                      ? "Your email app has opened with your details — just hit send."
+                      : "Aaron will be in touch shortly."}{" "}
+                    Need an answer today? Call or text {site.phoneDisplay}.
                   </p>
                   <button onClick={() => setStatus("idle")} className={`${btn.base} ${btn.outline} mt-8`}>
                     Send another

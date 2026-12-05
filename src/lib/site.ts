@@ -7,7 +7,7 @@
 export const site = {
   name: "Barkley Carpentry",
   owner: "Aaron",
-  url: "https://barkleycarpentry.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://barkleycarpentry.com",
   tagline: "Live-edge and bespoke woodwork, built by hand in Pilot Point, Texas.",
   phoneDisplay: "469.907.3928",
   phoneIntl: "+1 469-907-3928",
